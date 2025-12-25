@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Glassmorphic Dark Theme - Cyberpunk/Neon */
+    --background: 230 25% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 230 20% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 230 20% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 180 100% 50%;
+    --primary-foreground: 230 25% 8%;
+
+    --secondary: 280 100% 65%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 230 15% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 45 100% 60%;
+    --accent-foreground: 230 25% 8%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 145 80% 45%;
+    --success-foreground: 210 40% 98%;
+
+    --warning: 45 100% 60%;
+    --warning-foreground: 230 25% 8%;
+
+    --border: 230 20% 25%;
+    --input: 230 20% 20%;
+    --ring: 180 100% 50%;
+
+    --radius: 1rem;
+
+    /* Glass effects */
+    --glass-bg: 230 20% 15%;
+    --glass-border: 230 20% 30%;
+    --glass-shadow: 230 50% 5%;
+
+    /* Neon glows */
+    --glow-cyan: 180 100% 50%;
+    --glow-purple: 280 100% 65%;
+    --glow-gold: 45 100% 60%;
+    --glow-red: 0 85% 60%;
+    --glow-green: 145 80% 45%;
+
+    /* Process colors */
+    --process-1: 180 100% 50%;
+    --process-2: 280 100% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer components {
+  /* Glassmorphic card */
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl border border-border/30;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--glass-bg) / 0.8) 0%,
+      hsl(var(--glass-bg) / 0.4) 100%
+    );
+    backdrop-filter: blur(20px);
+    box-shadow: 
+      0 8px 32px hsl(var(--glass-shadow) / 0.4),
+      inset 0 1px 0 hsl(var(--foreground) / 0.05);
+  }
+
+  .glass-card-3d {
+    @apply glass-card;
+    transform: perspective(1000px) rotateX(2deg);
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+  }
+
+  .glass-card-3d:hover {
+    transform: perspective(1000px) rotateX(0deg) translateY(-5px);
+  }
+
+  /* Neon text effects */
+  .neon-text-cyan {
+    text-shadow: 
+      0 0 5px hsl(var(--glow-cyan)),
+      0 0 10px hsl(var(--glow-cyan)),
+      0 0 20px hsl(var(--glow-cyan) / 0.5);
+  }
+
+  .neon-text-purple {
+    text-shadow: 
+      0 0 5px hsl(var(--glow-purple)),
+      0 0 10px hsl(var(--glow-purple)),
+      0 0 20px hsl(var(--glow-purple) / 0.5);
+  }
+
+  .neon-text-gold {
+    text-shadow: 
+      0 0 5px hsl(var(--glow-gold)),
+      0 0 10px hsl(var(--glow-gold)),
+      0 0 20px hsl(var(--glow-gold) / 0.5);
+  }
+
+  /* Neon border glow */
+  .neon-border-cyan {
+    box-shadow: 
+      0 0 5px hsl(var(--glow-cyan) / 0.5),
+      0 0 10px hsl(var(--glow-cyan) / 0.3),
+      inset 0 0 5px hsl(var(--glow-cyan) / 0.1);
+  }
+
+  .neon-border-purple {
+    box-shadow: 
+      0 0 5px hsl(var(--glow-purple) / 0.5),
+      0 0 10px hsl(var(--glow-purple) / 0.3),
+      inset 0 0 5px hsl(var(--glow-purple) / 0.1);
+  }
+
+  .neon-border-green {
+    box-shadow: 
+      0 0 5px hsl(var(--glow-green) / 0.5),
+      0 0 10px hsl(var(--glow-green) / 0.3),
+      inset 0 0 5px hsl(var(--glow-green) / 0.1);
+  }
+
+  .neon-border-red {
+    box-shadow: 
+      0 0 5px hsl(var(--glow-red) / 0.5),
+      0 0 10px hsl(var(--glow-red) / 0.3),
+      inset 0 0 5px hsl(var(--glow-red) / 0.1);
+  }
+
+  /* 3D Button */
+  .btn-3d {
+    @apply relative px-6 py-3 font-semibold rounded-xl transition-all duration-200;
+    transform: perspective(500px) translateZ(0);
+    box-shadow: 
+      0 4px 0 hsl(var(--primary) / 0.5),
+      0 8px 20px hsl(var(--glass-shadow) / 0.5);
+  }
+
+  .btn-3d:hover {
+    transform: perspective(500px) translateZ(5px) translateY(-2px);
+    box-shadow: 
+      0 6px 0 hsl(var(--primary) / 0.5),
+      0 12px 30px hsl(var(--glass-shadow) / 0.6);
+  }
+
+  .btn-3d:active {
+    transform: perspective(500px) translateZ(0) translateY(2px);
+    box-shadow: 
+      0 2px 0 hsl(var(--primary) / 0.5),
+      0 4px 10px hsl(var(--glass-shadow) / 0.4);
+  }
+
+  /* Process thread animation */
+  .process-pulse {
+    animation: processPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes processPulse {
+    0%, 100% { 
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    50% { 
+      opacity: 1;
+      transform: scale(1.05);
+    }
+  }
+
+  /* Data flow animation */
+  .data-flow {
+    animation: dataFlow 1s ease-in-out;
+  }
+
+  @keyframes dataFlow {
+    0% {
+      transform: translateY(-20px);
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+  }
+
+  /* Lock animation */
+  .lock-shake {
+    animation: lockShake 0.5s ease-in-out;
+  }
+
+  @keyframes lockShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px) rotate(-5deg); }
+    75% { transform: translateX(5px) rotate(5deg); }
+  }
+
+  /* Code highlight */
+  .code-highlight {
+    @apply bg-primary/20 border-l-2 border-primary;
+    animation: codeGlow 1s ease-in-out infinite alternate;
+  }
+
+  @keyframes codeGlow {
+    from { background-color: hsl(var(--primary) / 0.1); }
+    to { background-color: hsl(var(--primary) / 0.25); }
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+}
